@@ -20,7 +20,7 @@ final_sjId = []
 
 data = data['__collections__']['version_2']
 
-df = pandas.read_csv('demographics_replicate.csv') # requires file with participant ID and completion codes
+df = pandas.read_csv('demographics_rep.csv') # requires file with participant ID and completion codes
 
 for i in data:
     sj_ids.append(i)
