@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Maze Game</title>
+  <script src="jspsych-7.3/jspsych.js"></script>
+  <script src="jspsych-7.3/plugin-instructions.js"></script>
+  <script src="jspsych-7.3/plugin-canvas-keyboard-response-single.js"></script>
+  <script src="jspsych-7.3/plugin-canvas-keyboard-response-multiple.js"></script>
+  <script src="jspsych-7.3/plugin-canvas-button-response.js"></script>
+  <script src="jspsych-7.3/plugin-canvas-slider-response.js"></script>
+  <script src="jspsych-7.3/plugin-canvas-slider-response2.js"></script>
+  <script src="jspsych-7.3/plugin-html-slider-response.js"></script>
+  <script src="jspsych-7.3/plugin-html-slider-response2.js"></script>
+  <script src="jspsych-7.3/plugin-html-button-response.js"></script>
+  <script src="jspsych-7.3/plugin-html-keyboard-response.js"></script>
+  <script src="jspsych-7.3/plugin-survey-likert.js"></script>
+  <script src="jspsych-7.3/plugin-survey-text.js"></script>
+  <script src="jspsych-7.3/plugin-survey-multi-choice.js"></script>
+  <script src="jspsych-7.3/plugin-free-sort.js"></script>
+  <script src="jspsych-7.3/plugin-preload.js"></script>
+  <script src="jspsych-7.3/plugin-fullscreen.js"></script>
+  <script src="jspsych-7.3/plugin-external-html.js"></script>
+  <link href="jspsych-7.3/jspsych.css" rel="stylesheet" type="text/css"></link>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+
+  <style>
+    canvas{
+      padding: 0;
+      margin: auto;
+      display: block;
+      width: 600px;
+      height: 600px;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    body{
+      background-image: none;
+      background-size:600px; 
+      background-repeat: no-repeat;  
+      background-attachment: fixed;
+      background-position: center;
+    }
+</style>
+
+</head>
+
+<body>
+
+  		<!------------------------------ FIREBASE  -->
+
+      <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-app.js"></script>
+      <script type="module">
+          // Import the functions you need from the SDKs you need
+          // https://firebase.google.com/docs/web/setup#available-libraries
+      </script>
+  <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-auth.js"></script>
+  <script>
+
+          // Your web app's Firebase configuration
+          const firebaseConfig = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+          };
+
+          // Initialize Firebase
+          firebase.initializeApp(firebaseConfig);
+
+            // Sign in
+// firebase.auth().signInAnonymously();
+firebase.auth().signInAnonymously().catch(function(error) {
+  // Handle Errors here.
+  var errorCode = error.code;
+  var errorMessage = error.message;
+  console.log(errorCode);
+  console.log(errorMessage);
+});
+
+// When signed in, get the user ID
+var uid; // User ID 
+firebase.auth().onAuthStateChanged(async function(user) {
+  if (user) {
+   uid = user.uid;
+  console.log('found...');
+  console.log(uid);
+  } else {
+   uid = 'not found';
+  console.log('not found');
+  }
+});
+
+if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+   alert("Sorry, this experiment does not work on mobile devices");
+   document.getElementById('consent').innerHTML = "";
+}
+  </script>
+
+  <div id="jspsych-target"></div>
+  <div class="form" id="mainSection">
+     <header class="form__header" id="header"><h2 id="header_title" class="form__title"></h2></header>
+     <section class="mainInstructions" ><div id="consent"></div></section>
+  </div>
+
+    <!-- <script src="questionnaires.js"></script> -->
+    <!-- <script src="maze_vars.js"></script> -->
+    <script src="mazes.js"></script>
+    <script src="maze20.js"></script>
+    <script src="task_timeline.js"></script>
+</body>
+  <script src="savedata.js"></script>
+  <script src="consent.html"></script>
+  <script src="getprolificid.js"></script>
+</html>
