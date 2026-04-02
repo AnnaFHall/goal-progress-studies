@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant rush</title>
+    <script src="jspsych-7.3/jspsych.js"></script>
+    <script src="jspsych-7.3/plugin-preload.js"></script>
+    <link href="jspsych-7.3/jspsych.css" rel="stylesheet" type="text/css"></link>
+    <script src="jspsych-7.3/plugin-free-sort.js"></script>
+    <script src="jspsych-7.3/plugin-html-keyboard-response.js"></script>
+    <script src="jspsych-7.3/plugin-survey-html-form.js"></script>
+    <script src="jspsych-7.3/plugin-survey-likert.js"></script>
+    <script src="jspsych-7.3/plugin-html-button-response.js"></script>
+    <script src="jspsych-7.3/plugin-html-button-response-disabled.js"></script>
+    <script src="jspsych-7.3/plugin-html-slider-response.js"></script>
+    <script src="jspsych-7.3/plugin-html-slider-response-vertical.js"></script>
+    <script src="jspsych-7.3/plugin-html-slider-response-disabled.js"></script>
+    <script src="jspsych-7.3/plugin-html-button-response-multi.js"></script>
+    <script src="jspsych-7.3/plugin-html-button-response-vertical.js"></script>
+    <script src="jspsych-7.3/plugin-html-button-response-forced.js"></script>
+    <script src="jspsych-7.3/plugin-image-keyboard-response.js"></script>
+    <script src="jspsych-7.3/plugin-instructions.js"></script>
+    <script src="jspsych-7.3/plugin-external-html.js"></script>
+</head>
+<body>
+     		<!-- ---------------------------- FIREBASE  -->
+
+             <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-app.js"></script>
+             <script type="module">
+                 // Import the functions you need from the SDKs you need
+                 // https://firebase.google.com/docs/web/setup#available-libraries
+             </script>
+         <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-firestore.js"></script>
+         <script src="https://www.gstatic.com/firebasejs/7.24.0/firebase-auth.js"></script>
+         <script>
+      
+
+            // Your web app's Firebase configuration
+            const firebaseConfig = {
+              apiKey: "",
+              authDomain: "",
+              projectId: "",
+              storageBucket: "",
+              messagingSenderId: "",
+              appId: ""
+            };
+
+            // Initialize Firebase
+            firebase.initializeApp(firebaseConfig);
+       
+                   // Sign in
+       // firebase.auth().signInAnonymously();
+       firebase.auth().signInAnonymously().catch(function(error) {
+         // Handle Errors here.
+         var errorCode = error.code;
+         var errorMessage = error.message;
+         console.log(errorCode);
+         console.log(errorMessage);
+       });
+       
+       // When signed in, get the user ID
+       var uid; // User ID 
+       firebase.auth().onAuthStateChanged(async function(user) {
+         if (user) {
+          uid = user.uid;
+         console.log('found...');
+         console.log(uid);
+         } else {
+          uid = 'not found';
+         console.log('not found');
+         }
+       });
+       
+       if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+          alert("Sorry, this experiment does not work on mobile devices");
+          document.getElementById('consent').innerHTML = "";
+       }
+         </script>
+</body>
+    <script src="questionnaires.js"></script>  
+    <script src="save_data.js"></script>
+    <script src="getprolificid.js"></script>
+    <script src="dual_replicate.js"></script>
+
+
+    
+</html>
+
